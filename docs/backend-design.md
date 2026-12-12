@@ -3,7 +3,7 @@
 
 ## 1. Overview
 
-The CloudTask backend is implemented using
+CloudTask uses a serverless backend built with
 AWS Lambda, Python, and Amazon DynamoDB.
 
 Each CRUD operation is implemented as an
@@ -19,18 +19,27 @@ independent Lambda function.
 | cloudtask-update-task | Update | UpdateItem |
 | cloudtask-delete-task | Delete | DeleteItem |
 
-## 3. Design Decisions
+## 3. Configuration
+
+- Region: ap-southeast-2
+- DynamoDB table: cloudtask-tasks
+- Environment variable: TABLE_NAME
+- Language: Python
+- SDK: Boto3
+- Log retention: 7 days
+
+## 4. Design Decisions
 
 ### Function Separation
 
-Independent Lambda functions allow
-fine-grained IAM permissions and
-separation of responsibilities.
+Independent Lambda functions separate
+responsibilities and support fine-grained
+IAM permission management.
 
-### Configuration Management
+### Environment Variables
 
 The DynamoDB table name is configured
-using an environment variable.
+through an environment variable.
 
 ### Unique Identifiers
 
@@ -42,10 +51,11 @@ without centralized sequence management.
 Conditional expressions prevent accidental
 overwrites and unintended item creation.
 
-## 4. Security
+## 5. Security
 
 - Apply the principle of least privilege.
-- Obtain user IDs from authenticated JWT claims.
+- Restrict DynamoDB access to the target table.
+- Obtain user IDs from JWT claims.
 - Enforce user-level data access restrictions.
 - Validate request parameters.
 - Prevent unauthorized attribute modifications.
@@ -53,10 +63,42 @@ overwrites and unintended item creation.
 - Do not store AWS credentials in source code.
 
 JWT claims are currently simulated in Lambda
-test events. Actual authentication will be
+test events. Actual JWT validation will be
 implemented using API Gateway and Cognito.
 
-## 5. Error Handling
+## 6. IAM Role Design
+
+The intended execution role configuration is:
+
+| Execution Role | DynamoDB Permission |
+|---|---|
+| CloudTaskListTasksRole | Query |
+| CloudTaskCreateTaskRole | PutItem |
+| CloudTaskGetTaskRole | GetItem |
+| CloudTaskUpdateTaskRole | UpdateItem |
+| CloudTaskDeleteTaskRole | DeleteItem |
+
+Each role requires CloudWatch Logs permissions.
+
+## 7. Implementation Challenges
+
+### Shared IAM Execution Roles
+
+The initial environment assigned shared
+execution roles to multiple Lambda functions.
+
+The backend was rebuilt to support
+function-level permission isolation.
+
+### Missing Environment Variable
+
+A Lambda initialization error occurred
+because TABLE_NAME was not configured.
+
+The issue was resolved by configuring
+the required environment variable.
+
+## 8. Error Handling
 
 | Status Code | Description |
 |---|---|
@@ -69,19 +111,27 @@ implemented using API Gateway and Cognito.
 | 409 | Task conflict |
 | 500 | Internal server error |
 
-## 6. Monitoring
-
-CloudWatch Logs is used to monitor
-function execution and application errors.
-
-## 7. Testing
+## 9. Test Results
 
 | Test | Result |
 |---|---|
-| Create task | Pending |
-| Retrieve task | Pending |
-| Update task | Pending |
-| Delete task | Pending |
-| Input validation | Pending |
-| Missing user identity | Pending |
-| Cross-user access restrictions | Pending |
+| Create task | Pass |
+| Retrieve task | Pass |
+| Update task | Pass |
+| Delete task | Pass |
+| CRUD workflow | Pass |
+| Input validation | Pass |
+| Cross-user retrieval | Pass |
+| Cross-user update | Pass |
+| Cross-user deletion | Pass |
+| CloudWatch logging | Pass |
+| IAM role isolation after rebuild | Pending verification |
+| End-to-end JWT authentication | Pending |
+
+## 10. Future Improvements
+
+- Integrate API Gateway HTTP API.
+- Implement Cognito authentication.
+- Introduce automated testing.
+- Manage infrastructure using Terraform.
+- Implement CI/CD pipelines.
