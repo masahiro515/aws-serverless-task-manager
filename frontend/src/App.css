@@ -1,0 +1,434 @@
+
+.center-screen {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(420px, calc(100vw - 48px));
+  padding: 40px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px #1720330d;
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.logo.small {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.login-card h1 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.muted {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.primary-button {
+  width: 100%;
+  margin-top: 28px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+}
+
+.primary-button:hover {
+  background: #1d4ed8;
+}
+
+.login-footer {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.app-header {
+  min-height: 72px;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.brand,
+.account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.account {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.account span {
+  overflow-wrap: anywhere;
+}
+
+.secondary-button {
+  padding: 9px 14px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.secondary-button:hover {
+  background: #f1f5f9;
+}
+
+.workspace {
+  max-width: 1080px;
+  margin: auto;
+  padding: 40px 24px;
+}
+
+.workspace h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.stat-card {
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.stat-card span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 32px;
+  color: #2563eb;
+}
+
+.stat-card strong.todo {
+  color: #b45309;
+}
+
+.stat-card strong.done {
+  color: #15803d;
+}
+
+.task-panel {
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-size: 20px;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.task-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-row h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.task-row p {
+  font-size: 13px;
+  color: #64748b;
+  white-space: pre-wrap;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status.todo {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status.done {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.empty-state {
+  padding: 48px 16px;
+  text-align: center;
+  color: #64748b;
+}
+
+.empty-state h3 {
+  margin-bottom: 10px;
+  color: #334155;
+}
+
+.error {
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .account {
+    flex-wrap: wrap;
+  }
+
+  .workspace {
+    padding: 24px 16px;
+  }
+
+  .stats-grid {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card span {
+    font-size: 12px;
+  }
+
+  .stat-card strong {
+    font-size: 24px;
+  }
+
+  .task-panel {
+    padding: 16px;
+  }
+}
+
+
+/* CRUD toolbar */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toolbar .primary-button,
+.form-actions .primary-button {
+  width: auto;
+  margin: 0;
+  padding: 10px 16px;
+}
+
+/* Task form */
+
+.task-form {
+  padding: 24px;
+  margin-bottom: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.task-form h2 {
+  margin-bottom: 24px;
+  font-size: 20px;
+}
+
+.task-form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  color: #172033;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group small {
+  text-align: right;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Task actions */
+
+.task-checkbox {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.task-content {
+  flex: 1;
+}
+
+.completed-title {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.danger-button {
+  padding: 9px 14px;
+  background: white;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+.danger-button:hover {
+  background: #fef2f2;
+}
+
+/* Feedback */
+
+.success-message {
+  margin: 16px 0;
+  padding: 12px;
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  .section-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .task-row {
+    flex-wrap: wrap;
+  }
+
+  .task-content {
+    flex: 1 1 75%;
+  }
+
+  .task-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .task-form {
+    padding: 16px;
+  }
+}
