@@ -7,7 +7,8 @@ export const authConfig: AuthProviderProps = {
 
   client_id: import.meta.env.VITE_COGNITO_CLIENT_ID,
 
-  redirect_uri: `${window.location.origin}/callback`,
+  // redirect_uri: `${window.location.origin}/callback`,
+  redirect_uri: `${window.location.origin}/`,
 
   response_type: "code",
 
