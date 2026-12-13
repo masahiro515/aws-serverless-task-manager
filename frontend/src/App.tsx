@@ -49,7 +49,7 @@ function App() {
           <h1>CloudTask</h1>
 
           <p className="muted">
-            A secure, serverless task manager.
+            A secure, cloud-native task manager.
           </p>
 
           {(auth.error || actionError) && (
