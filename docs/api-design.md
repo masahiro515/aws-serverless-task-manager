@@ -69,6 +69,41 @@ to enforce user-level data isolation.
 Public deployment is deferred until
 authentication is configured.
 
+
+## Authentication and Authorization
+
+All task API routes are protected by an
+Amazon API Gateway JWT authorizer.
+
+| Property | Value |
+|---|---|
+| Authorizer | cloudtask-jwt-authorizer |
+| Authorizer Type | JWT |
+| Identity Source | $request.header.Authorization |
+| Token Issuer | Amazon Cognito User Pool |
+| Audience | Cognito App Client ID |
+| Required Scope | cloudtask/tasks |
+
+Clients must include a valid access token
+in the Authorization header.
+
+Authorization: Bearer ACCESS_TOKEN
+
+### Authorization Error Responses
+
+| Status Code | Description |
+|---|---|
+| 401 | Missing or invalid access token |
+| 403 | Required OAuth scope is missing |
+| 404 | Task does not exist or is not owned by the authenticated user |
+
+### Endpoint Status
+
+The default API endpoint is enabled after
+JWT authorization is configured and deployed
+for all task API routes.
+
+
 ## 7. CORS
 
 - Allowed origin: http://localhost:5173
