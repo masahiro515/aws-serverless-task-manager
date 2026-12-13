@@ -66,6 +66,29 @@ JWT claims are currently simulated in Lambda
 test events. Actual JWT validation will be
 implemented using API Gateway and Cognito.
 
+### Authentication Integration
+
+The backend is integrated with Amazon Cognito
+through API Gateway JWT authorization.
+
+Lambda functions receive verified JWT claims
+from API Gateway.
+
+The authenticated user ID is extracted from:
+
+requestContext.authorizer.jwt.claims.sub
+
+All DynamoDB operations are scoped to the
+authenticated user.
+
+The backend does not trust user IDs supplied
+through request parameters or request bodies.
+
+Each Lambda function uses a dedicated IAM
+execution role following the principle of
+least privilege.
+
+
 ## 6. IAM Role Design
 
 The intended execution role configuration is:
